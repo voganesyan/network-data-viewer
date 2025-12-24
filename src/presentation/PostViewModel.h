@@ -1,14 +1,13 @@
 #pragma once
+#include "domain/Post.h"
 #include <QObject>
 #include <QVector>
-#include "domain/Post.h"
 
 class PostViewModel : public QObject {
     Q_OBJECT
-public:
+  public:
     QVector<Post> load(bool refresh);
 
-signals:
-    void error(const QString&);
+  signals:
+    void error(const QString &);
 };
-

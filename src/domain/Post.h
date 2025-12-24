@@ -6,4 +6,3 @@ struct Post {
     QString title;
     QString body;
 };
-

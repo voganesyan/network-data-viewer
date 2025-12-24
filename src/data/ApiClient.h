@@ -2,7 +2,6 @@
 #include <QJsonArray>
 
 class ApiClient {
-public:
+  public:
     QJsonArray fetchPosts();
 };
-

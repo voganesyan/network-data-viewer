@@ -1,16 +1,14 @@
 #include "ApiClient.h"
-#include <QNetworkAccessManager>
-#include <QNetworkRequest>
-#include <QNetworkReply>
 #include <QEventLoop>
 #include <QJsonDocument>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
 #include <stdexcept>
 
 QJsonArray ApiClient::fetchPosts() {
     QNetworkAccessManager manager;
-    QNetworkRequest request(
-        QUrl("https://jsonplaceholder.typicode.com/posts")
-    );
+    QNetworkRequest request(QUrl("https://jsonplaceholder.typicode.com/posts"));
 
     auto reply = manager.get(request);
     QEventLoop loop;
@@ -23,4 +21,3 @@ QJsonArray ApiClient::fetchPosts() {
     auto doc = QJsonDocument::fromJson(reply->readAll());
     return doc.array();
 }
-

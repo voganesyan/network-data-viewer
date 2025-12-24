@@ -21,14 +21,10 @@ QVector<Post> PostRepository::getPosts(bool forceRefresh) {
         if (!o.contains("id") || !o.contains("title"))
             continue;
 
-        posts.push_back({
-            o["id"].toInt(),
-            o["title"].toString(),
-            o["body"].toString()
-        });
+        posts.push_back(
+            {o["id"].toInt(), o["title"].toString(), o["body"].toString()});
     }
 
     cache.save(posts);
     return posts;
 }
-

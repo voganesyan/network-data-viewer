@@ -1,9 +1,8 @@
 #pragma once
-#include <QVector>
 #include "domain/Post.h"
+#include <QVector>
 
 class PostRepository {
-public:
+  public:
     QVector<Post> getPosts(bool forceRefresh);
 };
-

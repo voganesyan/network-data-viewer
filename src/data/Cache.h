@@ -1,15 +1,14 @@
 #pragma once
-#include <QVector>
-#include <QDateTime>
 #include "domain/Post.h"
+#include <QDateTime>
+#include <QVector>
 
 class Cache {
-public:
+  public:
     bool isValid() const;
     QVector<Post> load() const;
-    void save(const QVector<Post>& posts);
+    void save(const QVector<Post> &posts);
 
-private:
+  private:
     QString fileName() const;
 };
-

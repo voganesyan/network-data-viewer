@@ -10,4 +10,3 @@ QVector<Post> PostViewModel::load(bool refresh) {
         return {};
     }
 }
-
