@@ -1,5 +1,5 @@
 #include "PostViewModel.h"
-#include "data/PostRepository.h"
+#include "PostRepository.h"
 
 QVector<Post> PostViewModel::load(bool refresh) {
     try {

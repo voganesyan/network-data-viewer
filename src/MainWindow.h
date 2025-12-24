@@ -1,6 +1,6 @@
 #pragma once
-#include "presentation/PostTableModel.h"
-#include "presentation/PostViewModel.h"
+#include "PostTableModel.h"
+#include "PostViewModel.h"
 #include <QMainWindow>
 
 class MainWindow : public QMainWindow {
@@ -9,5 +9,5 @@ class MainWindow : public QMainWindow {
 
   private:
     PostViewModel vm;
-    PostTableModel model;
+    PostTableModel m_model;
 };

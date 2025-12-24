@@ -1,5 +1,5 @@
 #pragma once
-#include "domain/Post.h"
+#include "Post.h"
 #include <QAbstractTableModel>
 
 class PostTableModel : public QAbstractTableModel {

@@ -6,16 +6,12 @@ set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets Network)
 
-add_executable(network-data-viewer
-    main.cpp
-    ui/MainWindow.cpp
-    presentation/PostViewModel.cpp
-    presentation/PostTableModel.cpp
-    data/ApiClient.cpp
-    data/PostRepository.cpp
-    data/Cache.cpp
-)
+add_executable(network-data-viewer)
 
-target_include_directories(network-data-viewer PRIVATE .)
+file(GLOB SOURCES "*.cpp")
+file(GLOB HEADERS "*.h")
+
+target_sources(network-data-viewer PRIVATE ${SOURCES} ${HEADERS})
+target_compile_features(network-data-viewer PRIVATE cxx_std_20)
 target_link_libraries(network-data-viewer Qt6::Widgets Qt6::Network)
 

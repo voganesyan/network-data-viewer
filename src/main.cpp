@@ -1,5 +1,5 @@
+#include "MainWindow.h"
 #include <QApplication>
-#include "ui/MainWindow.h"
 
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
@@ -8,4 +8,3 @@ int main(int argc, char *argv[]) {
     w.show();
     return app.exec();
 }
-
