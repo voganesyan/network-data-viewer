@@ -10,7 +10,7 @@ class PostRepository : public QObject
 {
     Q_OBJECT
   public:
-    PostRepository(QObject *parent = nullptr);
+    PostRepository(const QUrl &url, QObject *parent = nullptr);
 
     QVector<Post> getPosts(bool forceRefresh);
 

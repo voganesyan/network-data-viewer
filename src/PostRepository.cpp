@@ -5,7 +5,8 @@
 #include "ApiClient.h"
 #include "Cache.h"
 
-PostRepository::PostRepository(QObject *parent) : QObject(parent), m_apiClient(new ApiClient(this))
+PostRepository::PostRepository(const QUrl &url, QObject *parent)
+    : QObject(parent), m_apiClient(new ApiClient(url, this))
 {
     connect(m_apiClient, &ApiClient::error, this, &PostRepository::error);
 }

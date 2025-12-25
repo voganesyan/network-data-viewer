@@ -6,14 +6,14 @@
 #include <QNetworkReply>
 #include <QNetworkRequest>
 
-ApiClient::ApiClient(QObject *parent) : QObject(parent)
+ApiClient::ApiClient(const QUrl &url, QObject *parent) : QObject(parent), m_url(url)
 {
 }
 
 QJsonArray ApiClient::fetchPosts()
 {
     QNetworkAccessManager manager;
-    QNetworkRequest request(QUrl("https://jsonplaceholder.typicode.com/posts"));
+    QNetworkRequest request(m_url);
 
     auto reply = manager.get(request);
     QEventLoop loop;

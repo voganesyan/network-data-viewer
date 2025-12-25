@@ -1,8 +1,9 @@
 #pragma once
 #include <QMainWindow>
 
-#include "PostRepository.h"
 #include "PostTableModel.h"
+
+class PostRepository;
 
 class MainWindow : public QMainWindow
 {
@@ -10,6 +11,6 @@ class MainWindow : public QMainWindow
     MainWindow();
 
   private:
-    PostRepository m_repo;
+    PostRepository *m_repo = nullptr;
     PostTableModel m_model;
 };
