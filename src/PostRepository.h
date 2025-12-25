@@ -1,8 +1,22 @@
 #pragma once
-#include "Post.h"
+#include <QObject>
 #include <QVector>
 
-class PostRepository {
+#include "Post.h"
+
+class ApiClient;
+
+class PostRepository : public QObject
+{
+    Q_OBJECT
   public:
+    PostRepository();
+
     QVector<Post> getPosts(bool forceRefresh);
+
+  signals:
+    void error(const QString &);
+
+  private:
+    ApiClient *m_apiClient;
 };

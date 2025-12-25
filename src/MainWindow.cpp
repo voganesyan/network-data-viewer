@@ -1,11 +1,13 @@
 #include "MainWindow.h"
+
 #include <QHeaderView>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QTableView>
 #include <QVBoxLayout>
 
-MainWindow::MainWindow() {
+MainWindow::MainWindow()
+{
     auto *view = new QTableView;
     view->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     view->setModel(&m_model);
@@ -18,12 +20,10 @@ MainWindow::MainWindow() {
     layout->addWidget(view);
     setCentralWidget(centralWidget);
 
-    connect(refreshButton, &QPushButton::clicked,
-            [&] { m_model.setData(vm.load(true)); });
+    connect(refreshButton, &QPushButton::clicked, [&] { m_model.setData(m_repo.getPosts(true)); });
 
-    connect(&vm, &PostViewModel::error, [&](const QString &message) {
-        QMessageBox::warning(this, "Ошибка", message);
-    });
+    connect(&m_repo, &PostRepository::error,
+            [&](const QString &message) { QMessageBox::warning(this, "Ошибка", message); });
 
-    m_model.setData(vm.load(false));
+    m_model.setData(m_repo.getPosts(false));
 }

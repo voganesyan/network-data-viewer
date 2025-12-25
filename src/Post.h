@@ -1,7 +1,8 @@
 #pragma once
 #include <QString>
 
-struct Post {
+struct Post
+{
     int id = 0;
     QString title;
     QString body;

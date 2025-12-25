@@ -1,9 +1,11 @@
 #pragma once
-#include "Post.h"
 #include <QDateTime>
 #include <QVector>
 
-class Cache {
+#include "Post.h"
+
+class Cache
+{
   public:
     bool isValid() const;
     QVector<Post> load() const;

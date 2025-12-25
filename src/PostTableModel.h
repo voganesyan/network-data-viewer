@@ -1,8 +1,10 @@
 #pragma once
-#include "Post.h"
 #include <QAbstractTableModel>
 
-class PostTableModel : public QAbstractTableModel {
+#include "Post.h"
+
+class PostTableModel : public QAbstractTableModel
+{
   public:
     void setData(const QVector<Post> &posts);
 

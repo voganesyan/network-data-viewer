@@ -1,13 +1,15 @@
 #pragma once
-#include "PostTableModel.h"
-#include "PostViewModel.h"
 #include <QMainWindow>
 
-class MainWindow : public QMainWindow {
+#include "PostRepository.h"
+#include "PostTableModel.h"
+
+class MainWindow : public QMainWindow
+{
   public:
     MainWindow();
 
   private:
-    PostViewModel vm;
+    PostRepository m_repo;
     PostTableModel m_model;
 };
