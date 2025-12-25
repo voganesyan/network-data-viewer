@@ -12,11 +12,14 @@ class PostRepository : public QObject
   public:
     PostRepository(const QUrl &url, QObject *parent = nullptr);
 
-    QVector<Post> getPosts(bool forceRefresh);
+    void getPosts(bool forceRefresh);
 
   signals:
+    void postsFetched(const QVector<Post> &);
     void error(const QString &);
 
   private:
+    void processPosts(const QJsonArray &postsJson);
+
     ApiClient *m_apiClient = nullptr;
 };

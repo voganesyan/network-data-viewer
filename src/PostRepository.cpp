@@ -8,20 +8,24 @@
 PostRepository::PostRepository(const QUrl &url, QObject *parent)
     : QObject(parent), m_apiClient(new ApiClient(url, this))
 {
+    connect(m_apiClient, &ApiClient::postsFetched, this, &PostRepository::processPosts);
     connect(m_apiClient, &ApiClient::error, this, &PostRepository::error);
 }
 
-QVector<Post> PostRepository::getPosts(bool forceRefresh)
+void PostRepository::getPosts(bool forceRefresh)
 {
     Cache cache;
 
     if (!forceRefresh && cache.isValid())
-        return cache.load();
+        emit postsFetched(cache.load());
+    else
+        m_apiClient->fetchPosts();
+}
 
-    const auto json = m_apiClient->fetchPosts();
-
+void PostRepository::processPosts(const QJsonArray &postsJson)
+{
     QVector<Post> posts;
-    for (const auto &v : json)
+    for (const auto &v : postsJson)
     {
         const auto o = v.toObject();
 
@@ -31,6 +35,8 @@ QVector<Post> PostRepository::getPosts(bool forceRefresh)
             qWarning() << "Invalid data" << o;
     }
 
+    emit postsFetched(posts);
+
+    Cache cache;
     cache.save(posts);
-    return posts;
 }
