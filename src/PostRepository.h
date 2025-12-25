@@ -10,7 +10,7 @@ class PostRepository : public QObject
 {
     Q_OBJECT
   public:
-    PostRepository();
+    PostRepository(QObject *parent = nullptr);
 
     QVector<Post> getPosts(bool forceRefresh);
 
@@ -18,5 +18,5 @@ class PostRepository : public QObject
     void error(const QString &);
 
   private:
-    ApiClient *m_apiClient;
+    ApiClient *m_apiClient = nullptr;
 };

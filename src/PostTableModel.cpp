@@ -21,14 +21,20 @@ QVariant PostTableModel::data(const QModelIndex &i, int role) const
 {
     if (role != Qt::DisplayRole)
         return {};
+
     const auto &p = m_posts[i.row()];
-    if (i.column() == 0)
+
+    switch (i.column())
+    {
+    case 0:
         return p.id;
-    if (i.column() == 1)
+    case 1:
         return p.title;
-    if (i.column() == 2)
+    case 2:
         return p.body;
-    return {};
+    default:
+        return {};
+    }
 }
 
 QVariant PostTableModel::headerData(int s, Qt::Orientation o, int r) const

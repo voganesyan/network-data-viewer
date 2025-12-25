@@ -5,7 +5,7 @@
 #include "ApiClient.h"
 #include "Cache.h"
 
-PostRepository::PostRepository() : m_apiClient(new ApiClient(this))
+PostRepository::PostRepository(QObject *parent) : QObject(parent), m_apiClient(new ApiClient(this))
 {
     connect(m_apiClient, &ApiClient::error, this, &PostRepository::error);
 }
@@ -22,7 +22,7 @@ QVector<Post> PostRepository::getPosts(bool forceRefresh)
     QVector<Post> posts;
     for (const auto &v : json)
     {
-        auto o = v.toObject();
+        const auto o = v.toObject();
 
         if (o.contains("id") && o.contains("title") && o.contains("body"))
             posts.push_back({o["id"].toInt(), o["title"].toString(), o["body"].toString()});
