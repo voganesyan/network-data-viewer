@@ -1,16 +1,21 @@
 #pragma once
-#include <QObject>
-#include <QVector>
 
 #include "Post.h"
 
+#include <QObject>
+#include <QVector>
+
+#include <memory>
+
 class ApiClient;
+class Cache;
 
 class PostRepository : public QObject
 {
     Q_OBJECT
   public:
-    PostRepository(const QUrl &url, QObject *parent = nullptr);
+    PostRepository(const QUrl &url, const QString &cacheFilePath, QObject *parent = nullptr);
+    ~PostRepository();
 
     void getPosts(bool forceRefresh);
 
@@ -22,4 +27,5 @@ class PostRepository : public QObject
     void processPosts(const QJsonArray &postsJson);
 
     ApiClient *m_apiClient = nullptr;
+    std::unique_ptr<Cache> m_cache;
 };

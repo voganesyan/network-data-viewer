@@ -11,7 +11,7 @@
 
 MainWindow::MainWindow()
 {
-    m_repo = new PostRepository(QUrl("https://jsonplaceholder.typicode.com/posts"), this);
+    m_repo = new PostRepository(QUrl("https://jsonplaceholder.typicode.com/posts"), "posts_cache.json", this);
     connect(m_repo, &PostRepository::postsFetched, &m_model, &PostTableModel::setData);
 
     auto *view = new QTableView;

@@ -1,23 +1,23 @@
 #include "PostRepository.h"
 
-#include <QJsonObject>
-
 #include "ApiClient.h"
 #include "Cache.h"
 
-PostRepository::PostRepository(const QUrl &url, QObject *parent)
-    : QObject(parent), m_apiClient(new ApiClient(url, this))
+#include <QJsonObject>
+
+PostRepository::PostRepository(const QUrl &url, const QString &cacheFilePath, QObject *parent)
+    : QObject(parent), m_apiClient(new ApiClient(url, this)), m_cache(std::make_unique<Cache>(cacheFilePath))
 {
     connect(m_apiClient, &ApiClient::postsFetched, this, &PostRepository::processPosts);
     connect(m_apiClient, &ApiClient::error, this, &PostRepository::error);
 }
 
+PostRepository::~PostRepository() = default;
+
 void PostRepository::getPosts(bool forceRefresh)
 {
-    Cache cache;
-
-    if (!forceRefresh && cache.isValid())
-        emit postsFetched(cache.load());
+    if (!forceRefresh && m_cache->isValid())
+        emit postsFetched(m_cache->load());
     else
         m_apiClient->fetchPosts();
 }
@@ -37,6 +37,5 @@ void PostRepository::processPosts(const QJsonArray &postsJson)
 
     emit postsFetched(posts);
 
-    Cache cache;
-    cache.save(posts);
+    m_cache->save(posts);
 }
