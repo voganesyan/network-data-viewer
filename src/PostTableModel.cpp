@@ -2,7 +2,7 @@
 
 #include <QUrl>
 
-PostTableModel::PostTableModel()
+PostTableModel::PostTableModel(QObject *parent) : QAbstractTableModel(parent)
 {
     m_repo = new PostRepository(QUrl("https://jsonplaceholder.typicode.com/posts"), "posts_cache.json", this);
     connect(m_repo, &PostRepository::postsFetched, this, &PostTableModel::setData);

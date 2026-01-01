@@ -8,7 +8,7 @@ class PostTableModel : public QAbstractTableModel
     Q_OBJECT
 
   public:
-    PostTableModel();
+    PostTableModel(QObject *parent = nullptr);
 
     int rowCount(const QModelIndex &) const override;
     int columnCount(const QModelIndex &) const override;

@@ -9,7 +9,4 @@ class MainWindow : public QMainWindow
 {
   public:
     MainWindow();
-
-  private:
-    PostTableModel m_model;
 };

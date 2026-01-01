@@ -8,9 +8,10 @@
 
 MainWindow::MainWindow()
 {
+    auto *model = new PostTableModel(this);
     auto *view = new QTableView;
     view->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
-    view->setModel(&m_model);
+    view->setModel(model);
 
     auto *refreshButton = new QPushButton("Refresh");
 
@@ -20,9 +21,9 @@ MainWindow::MainWindow()
     layout->addWidget(view);
     setCentralWidget(centralWidget);
 
-    connect(refreshButton, &QPushButton::clicked, [this] { m_model.update(true); });
-    connect(&m_model, &PostTableModel::error,
+    connect(refreshButton, &QPushButton::clicked, [model] { model->update(true); });
+    connect(model, &PostTableModel::error,
             [this](const QString &message) { QMessageBox::warning(this, "Error", message); });
 
-    m_model.update(false);
+    model->update(false);
 }
