@@ -33,28 +33,28 @@ int PostTableModel::columnCount(const QModelIndex &) const
     return 3;
 }
 
-QVariant PostTableModel::data(const QModelIndex &i, int role) const
+QVariant PostTableModel::data(const QModelIndex &index, int role) const
 {
     if (role != Qt::DisplayRole)
         return {};
 
-    const auto &p = m_posts[i.row()];
+    const auto &post = m_posts[index.row()];
 
-    switch (i.column())
+    switch (index.column())
     {
-    case 0: return p.id;
-    case 1: return p.title;
-    case 2: return p.body;
+    case 0: return post.id;
+    case 1: return post.title;
+    case 2: return post.body;
     default: return {};
     }
 }
 
-QVariant PostTableModel::headerData(int s, Qt::Orientation o, int r) const
+QVariant PostTableModel::headerData(int section, Qt::Orientation orientation, int role) const
 {
-    if (o != Qt::Horizontal || r != Qt::DisplayRole)
+    if (orientation != Qt::Horizontal || role != Qt::DisplayRole)
         return {};
 
-    switch (s)
+    switch (section)
     {
     case 0: return "ID";
     case 1: return "Title";
