@@ -11,6 +11,5 @@ class MainWindow : public QMainWindow
     MainWindow();
 
   private:
-    PostRepository *m_repo = nullptr;
     PostTableModel m_model;
 };

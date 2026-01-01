@@ -1,5 +1,19 @@
 #include "PostTableModel.h"
 
+#include <QUrl>
+
+PostTableModel::PostTableModel()
+{
+    m_repo = new PostRepository(QUrl("https://jsonplaceholder.typicode.com/posts"), "posts_cache.json", this);
+    connect(m_repo, &PostRepository::postsFetched, this, &PostTableModel::setData);
+    connect(m_repo, &PostRepository::error, this, &PostTableModel::error);
+}
+
+void PostTableModel::update(bool forceRefresh)
+{
+    m_repo->getPosts(forceRefresh);
+}
+
 void PostTableModel::setData(const QVector<Post> &posts)
 {
     beginResetModel();
