@@ -1,7 +1,9 @@
 #pragma once
 #include <QAbstractTableModel>
 
-#include "PostRepository.h"
+#include "Post.h"
+
+class PostRepository;
 
 class PostTableModel : public QAbstractTableModel
 {

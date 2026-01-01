@@ -1,5 +1,7 @@
 #include "PostTableModel.h"
 
+#include "PostRepository.h"
+
 #include <QUrl>
 
 PostTableModel::PostTableModel(QObject *parent) : QAbstractTableModel(parent)
@@ -11,7 +13,7 @@ PostTableModel::PostTableModel(QObject *parent) : QAbstractTableModel(parent)
 
 void PostTableModel::update(bool forceRefresh)
 {
-    m_repo->getPosts(forceRefresh);
+    m_repo->fetchPosts(forceRefresh);
 }
 
 void PostTableModel::setData(const QVector<Post> &posts)
@@ -53,7 +55,18 @@ QVariant PostTableModel::data(const QModelIndex &i, int role) const
 
 QVariant PostTableModel::headerData(int s, Qt::Orientation o, int r) const
 {
-    if (o == Qt::Horizontal && r == Qt::DisplayRole)
-        return QStringList{"ID", "Title", "Body"}[s];
-    return {};
+    if (o != Qt::Horizontal || r != Qt::DisplayRole)
+        return {};
+
+    switch (s)
+    {
+    case 0:
+        return "ID";
+    case 1:
+        return "Title";
+    case 2:
+        return "Body";
+    default:
+        return {};
+    }
 }

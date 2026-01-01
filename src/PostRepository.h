@@ -17,7 +17,7 @@ class PostRepository : public QObject
     PostRepository(const QUrl &url, const QString &cacheFilePath, QObject *parent = nullptr);
     ~PostRepository();
 
-    void getPosts(bool forceRefresh);
+    void fetchPosts(bool forceRefresh);
 
   signals:
     void postsFetched(const QVector<Post> &);

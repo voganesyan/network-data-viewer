@@ -14,7 +14,7 @@ PostRepository::PostRepository(const QUrl &url, const QString &cacheFilePath, QO
 
 PostRepository::~PostRepository() = default;
 
-void PostRepository::getPosts(bool forceRefresh)
+void PostRepository::fetchPosts(bool forceRefresh)
 {
     if (!forceRefresh && m_cache->isValid())
         emit postsFetched(m_cache->load());
