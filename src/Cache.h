@@ -1,17 +1,19 @@
 #pragma once
-#include <QVector>
 
 #include "Post.h"
+
+#include <QVector>
+
+#include <optional>
 
 class Cache
 {
   public:
-    Cache(const QString &filePath, int ttlSeconds = 300);
-    bool isValid() const;
-    QVector<Post> load() const;
-    void save(const QVector<Post> &posts);
+    explicit Cache(const QString &filePath, int ttlSeconds = 300);
+    std::optional<QVector<Post>> loadFresh() const;
+    QString save(const QVector<Post> &posts) const;
 
   private:
     QString m_filePath;
-    int m_ttlSeconds = 0;
+    int m_ttlSeconds;
 };

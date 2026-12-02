@@ -1,44 +1,29 @@
 #include "ApiClient.h"
 
-#include <QEventLoop>
-#include <QJsonDocument>
-#include <QNetworkAccessManager>
+#include "PostJson.h"
+
 #include <QNetworkReply>
 #include <QNetworkRequest>
 
-ApiClient::ApiClient(const QUrl &url, QObject *parent)
-    : QObject(parent), m_url(url), m_networkManager(new QNetworkAccessManager(this))
+ApiClient::ApiClient(const QUrl &url, QObject *parent) : QObject(parent), m_url(url), m_networkManager(this)
 {
 }
 
 void ApiClient::fetchPosts()
 {
-    QNetworkRequest request(m_url);
+    auto *reply = m_networkManager.get(QNetworkRequest(m_url));
+    connect(reply, &QNetworkReply::finished, this, [this, reply] {
+        reply->deleteLater();
+        if (reply->error() != QNetworkReply::NoError)
+        {
+            emit error(reply->errorString());
+            return;
+        }
 
-    auto reply = m_networkManager->get(request);
-
-    connect(reply, &QNetworkReply::finished, this, &ApiClient::handleNetworkReply);
-}
-
-void ApiClient::handleNetworkReply()
-{
-    auto reply = qobject_cast<QNetworkReply *>(sender());
-
-    if (!reply)
-    {
-        emit error("Reply is null");
-        return;
-    }
-
-    if (reply->error() != QNetworkReply::NoError)
-    {
-        emit error("Network error");
-    }
-    else
-    {
-        auto doc = QJsonDocument::fromJson(reply->readAll());
-        emit postsFetched(doc.array());
-    }
-
-    reply->deleteLater();
+        const auto result = PostJson::decode(reply->readAll());
+        if (const auto *posts = std::get_if<QVector<Post>>(&result))
+            emit postsFetched(*posts);
+        else
+            emit error(std::get<QString>(result));
+    });
 }

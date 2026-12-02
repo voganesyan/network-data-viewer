@@ -1,45 +1,28 @@
 #include "PostTableModel.h"
 
-#include "PostRepository.h"
-
-#include <QUrl>
-
-PostTableModel::PostTableModel(QObject *parent) : QAbstractTableModel(parent)
-{
-    m_repo = new PostRepository(QUrl("https://jsonplaceholder.typicode.com/posts"), "posts_cache.json", this);
-    connect(m_repo, &PostRepository::postsFetched, this, &PostTableModel::setData);
-    connect(m_repo, &PostRepository::error, this, &PostTableModel::error);
-}
-
-void PostTableModel::update(bool forceRefresh)
-{
-    m_repo->fetchPosts(forceRefresh);
-}
-
-void PostTableModel::setData(const QVector<Post> &posts)
+void PostTableModel::setPosts(const QVector<Post> &posts)
 {
     beginResetModel();
     m_posts = posts;
     endResetModel();
 }
 
-int PostTableModel::rowCount(const QModelIndex &) const
+int PostTableModel::rowCount(const QModelIndex &parent) const
 {
-    return m_posts.size();
+    return parent.isValid() ? 0 : m_posts.size();
 }
 
-int PostTableModel::columnCount(const QModelIndex &) const
+int PostTableModel::columnCount(const QModelIndex &parent) const
 {
-    return 3;
+    return parent.isValid() ? 0 : 3;
 }
 
 QVariant PostTableModel::data(const QModelIndex &index, int role) const
 {
-    if (role != Qt::DisplayRole)
+    if (role != Qt::DisplayRole || !index.isValid() || index.model() != this || index.row() >= m_posts.size())
         return {};
 
     const auto &post = m_posts[index.row()];
-
     switch (index.column())
     {
     case 0: return post.id;

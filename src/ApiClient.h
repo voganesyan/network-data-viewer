@@ -1,26 +1,24 @@
 #pragma once
-#include <QJsonArray>
-#include <QObject>
-#include <QUrl>
 
-class QNetworkAccessManager;
+#include "Post.h"
+
+#include <QNetworkAccessManager>
+#include <QUrl>
+#include <QVector>
 
 class ApiClient : public QObject
 {
     Q_OBJECT
-  public:
-    ApiClient(const QUrl &url, QObject *parent = nullptr);
 
+  public:
+    explicit ApiClient(const QUrl &url, QObject *parent = nullptr);
     void fetchPosts();
 
   signals:
-    void postsFetched(const QJsonArray &posts);
-    void error(const QString &);
-
-  private slots:
-    void handleNetworkReply();
+    void postsFetched(const QVector<Post> &posts);
+    void error(const QString &message);
 
   private:
     QUrl m_url;
-    QNetworkAccessManager *m_networkManager = nullptr;
+    QNetworkAccessManager m_networkManager;
 };

@@ -1,31 +1,21 @@
 #pragma once
-#include <QAbstractTableModel>
 
 #include "Post.h"
 
-class PostRepository;
+#include <QAbstractTableModel>
+#include <QVector>
 
 class PostTableModel : public QAbstractTableModel
 {
-    Q_OBJECT
-
   public:
-    PostTableModel(QObject *parent = nullptr);
+    using QAbstractTableModel::QAbstractTableModel;
 
-    int rowCount(const QModelIndex &) const override;
-    int columnCount(const QModelIndex &) const override;
-    QVariant data(const QModelIndex &, int) const override;
-    QVariant headerData(int, Qt::Orientation, int) const override;
-
-  signals:
-    void error(const QString &);
-
-  public slots:
-    void update(bool forceRefresh);
+    void setPosts(const QVector<Post> &posts);
+    int rowCount(const QModelIndex &parent = {}) const override;
+    int columnCount(const QModelIndex &parent = {}) const override;
+    QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
+    QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const override;
 
   private:
-    void setData(const QVector<Post> &posts);
-
-    PostRepository *m_repo = nullptr;
     QVector<Post> m_posts;
 };

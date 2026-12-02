@@ -6,24 +6,28 @@
 #include <QTableView>
 #include <QVBoxLayout>
 
-MainWindow::MainWindow()
+MainWindow::MainWindow(QAbstractItemModel &model) : m_refreshButton(new QPushButton(tr("Refresh")))
 {
-    auto *model = new PostTableModel(this);
     auto *view = new QTableView;
     view->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
-    view->setModel(model);
-
-    auto *refreshButton = new QPushButton("Refresh");
+    view->setModel(&model);
 
     auto *centralWidget = new QWidget;
     auto *layout = new QVBoxLayout(centralWidget);
-    layout->addWidget(refreshButton);
+    layout->addWidget(m_refreshButton);
     layout->addWidget(view);
     setCentralWidget(centralWidget);
 
-    connect(refreshButton, &QPushButton::clicked, [model] { model->update(true); });
-    connect(model, &PostTableModel::error,
-            [this](const QString &message) { QMessageBox::warning(this, "Error", message); });
+    connect(m_refreshButton, &QPushButton::clicked, this, &MainWindow::refreshRequested);
+}
 
-    model->update(false);
+void MainWindow::setLoading(bool loading)
+{
+    m_refreshButton->setEnabled(!loading);
+    m_refreshButton->setText(loading ? tr("Refreshing...") : tr("Refresh"));
+}
+
+void MainWindow::showError(const QString &message)
+{
+    QMessageBox::warning(this, tr("Network Data Viewer"), message);
 }

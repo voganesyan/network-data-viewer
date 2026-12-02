@@ -1,12 +1,23 @@
 #pragma once
+
 #include <QMainWindow>
 
-#include "PostTableModel.h"
-
-class PostRepository;
+class QAbstractItemModel;
+class QPushButton;
 
 class MainWindow : public QMainWindow
 {
+    Q_OBJECT
+
   public:
-    MainWindow();
+    explicit MainWindow(QAbstractItemModel &model);
+
+    void setLoading(bool loading);
+    void showError(const QString &message);
+
+  signals:
+    void refreshRequested();
+
+  private:
+    QPushButton *m_refreshButton;
 };

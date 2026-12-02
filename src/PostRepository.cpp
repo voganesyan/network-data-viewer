@@ -3,39 +3,40 @@
 #include "ApiClient.h"
 #include "Cache.h"
 
-#include <QJsonObject>
-
-PostRepository::PostRepository(const QUrl &url, const QString &cacheFilePath, QObject *parent)
-    : QObject(parent), m_apiClient(new ApiClient(url, this)), m_cache(std::make_unique<Cache>(cacheFilePath))
+PostRepository::PostRepository(ApiClient &apiClient, const Cache &cache, QObject *parent)
+    : QObject(parent), m_apiClient(apiClient), m_cache(cache)
 {
-    connect(m_apiClient, &ApiClient::postsFetched, this, &PostRepository::processPosts);
-    connect(m_apiClient, &ApiClient::error, this, &PostRepository::error);
+    connect(&m_apiClient, &ApiClient::postsFetched, this, [this](const QVector<Post> &posts) {
+        const auto cacheError = m_cache.save(posts);
+        emit postsFetched(posts);
+        m_loading = false;
+        emit loadingChanged(false);
+        if (!cacheError.isEmpty())
+            emit error(tr("Posts loaded, but the cache could not be saved: %1").arg(cacheError));
+    });
+    connect(&m_apiClient, &ApiClient::error, this, [this](const QString &message) {
+        m_loading = false;
+        emit loadingChanged(false);
+        emit error(message);
+    });
 }
 
-PostRepository::~PostRepository() = default;
-
-void PostRepository::fetchPosts(bool forceRefresh)
+void PostRepository::load()
 {
-    if (!forceRefresh && m_cache->isValid())
-        emit postsFetched(m_cache->load());
+    if (m_loading)
+        return;
+    if (const auto posts = m_cache.loadFresh())
+        emit postsFetched(*posts);
     else
-        m_apiClient->fetchPosts();
+        refresh();
 }
 
-void PostRepository::processPosts(const QJsonArray &postsJson)
+void PostRepository::refresh()
 {
-    QVector<Post> posts;
-    for (const auto &v : postsJson)
-    {
-        const auto o = v.toObject();
+    if (m_loading)
+        return;
 
-        if (o.contains("id") && o.contains("title") && o.contains("body"))
-            posts.push_back({o["id"].toInt(), o["title"].toString(), o["body"].toString()});
-        else
-            qWarning() << "Invalid data" << o;
-    }
-
-    emit postsFetched(posts);
-
-    m_cache->save(posts);
+    m_loading = true;
+    emit loadingChanged(true);
+    m_apiClient.fetchPosts();
 }
